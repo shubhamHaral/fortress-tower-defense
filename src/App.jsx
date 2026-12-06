@@ -109,9 +109,12 @@ function App() {
   }, []);
 
   const startWave = useCallback(() => {
+
     const g = gameRef.current;
 
     if (!g || g.waveActive || g.over || g.wave >= 50) return;
+    g.stressTest = false;
+    setStressMode(false);
 
     g.wave += 1;
     g.spawnLeft = Math.min(8 + g.wave * 2, 120);
@@ -680,6 +683,9 @@ function App() {
             } else {
               e.progress += e.speed * dt / cachedPathLength;
             }
+            const position = pointAt(e.progress);
+            e.x = position.x;
+            e.y = position.y;
 
 
 
